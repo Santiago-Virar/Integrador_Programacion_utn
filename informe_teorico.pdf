@@ -48,29 +48,30 @@ Los datos se cargan desde un archivo CSV llamado paises.csv, que contiene inform
 
 ✅ 5. Funciones desarrolladas
 
-5.1 cargar_datos_desde_csv(nombre_del_archivo)
-Lee el archivo CSV y convierte cada fila en un diccionario. Los valores numéricos se transforman a enteros para facilitar cálculos posteriores. Incluye manejo de errores por si el archivo no se encuentra.
+        5.1 cargar_datos_desde_csv(nombre_del_archivo)
+        Lee el archivo CSV y convierte cada fila en un diccionario. Los valores numéricos se transforman a enteros para facilitar cálculos posteriores. Incluye manejo de errores por si el archivo no se encuentra.
 
-5.2 buscar_pais_por_nombre(lista_de_paises, nombre_a_buscar)
-Recorre la lista de países y devuelve aquellos cuyo nombre contiene el texto ingresado por el usuario, sin importar mayúsculas o minúsculas. Si no se encuentra ningún país, se muestra un mensaje de advertencia.
+        5.2 buscar_pais_por_nombre(lista_de_paises, nombre_a_buscar)
+        Recorre la lista de países y devuelve aquellos cuyo nombre contiene el texto ingresado por el usuario, sin importar mayúsculas o minúsculas. Si no se encuentra ningún país, se muestra un mensaje de advertencia.
 
-5.3 filtrar_por_continente(lista_de_paises, continente)
-Filtra los países que pertenecen al continente especificado. Si no hay coincidencias, se informa al usuario.
+        5.3 filtrar_por_continente(lista_de_paises, continente)
+        Filtra los países que pertenecen al continente especificado. Si no hay coincidencias, se informa al usuario.
 
-5.4 ordenar_paises(lista_de_paises, campo, descendente=False)
-Ordena la lista de países según el campo indicado (nombre, poblacion, superficie). El parámetro descendente permite elegir el orden. En el caso de superficie, el usuario puede elegir el tipo de orden.
+        5.4 ordenar_paises(lista_de_paises, campo, descendente=False)
+        Ordena la lista de países según el campo indicado (nombre, poblacion, superficie). El parámetro descendente permite elegir el orden. En el caso de superficie, el usuario puede elegir el tipo de orden.
 
-5.5 mostrar_estadisticas(lista_de_paises)
-Calcula y muestra:
-- País con mayor y menor población.
-- Promedio de población y superficie.
-- Cantidad de países por continente.
+        5.5 mostrar_estadisticas(lista_de_paises)
+        Calcula y muestra:
 
-5.6 mostrar_paises(lista_de_paises)
-Imprime los datos de cada país en formato legible para el usuario.
+            - País con mayor y menor población.
+            - Promedio de población y superficie.
+            - Cantidad de países por continente.
 
-5.7 menu_principal()
-Presenta un menú interactivo que permite al usuario elegir qué acción realizar. Incluye validaciones para entradas incorrectas y mensajes explicativos.
+        5.6 mostrar_paises(lista_de_paises)
+        Imprime los datos de cada país en formato legible para el usuario.
+
+        5.7 menu_principal()
+        Presenta un menú interactivo que permite al usuario elegir qué acción realizar. Incluye validaciones para entradas incorrectas y mensajes explicativos.
 
 ✅ 6. Validaciones implementadas
 - Verificación de opciones inválidas en el menú principal.
