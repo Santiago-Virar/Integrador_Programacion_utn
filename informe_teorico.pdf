@@ -1,106 +1,91 @@
-Trabajo Práctico Integrador – Programación 1
-Gestión de Datos de Países en Python
+📄 Informe Teórico – Proyecto Integrador: Gestión de Países con Python
 
-Autor: Santiago Virar
+🏫 Universidad Tecnológica Nacional
+Tecnicatura Universitaria en Programación
+Materia: Programación 1
+Alumno: Santiago Virar, Alan De Dominicis
+Trabajo Práctico Integrador
 Año: 2025
 
-Este trabajo práctico integrador tiene como objetivo aplicar los conocimientos aprendidos en la materia Programación 1, desarrollando un programa en Python que gestione información sobre países.
-El sistema lee los datos desde un archivo CSV y permite realizar búsquedas, filtros, ordenamientos y estadísticas, utilizando estructuras de datos, funciones, condicionales y bucles.
+📑 Índice
+- Introducción
+- Objetivos
+- Descripción del programa
+- Estructuras utilizadas
+- Funciones desarrolladas
+- Validaciones implementadas
+- Interacción con el usuario
+- Conclusión
+- Fuentes
 
-🔹 Listas
+✅ 1. Introducción
 
-Las listas son estructuras que permiten almacenar varios elementos.
-En este proyecto se usa una lista para guardar todos los países cargados desde el archivo CSV.
+El presente informe acompaña el desarrollo del Trabajo Práctico Integrador de la materia Programación 1. El proyecto consiste en un programa escrito en Python que permite gestionar información sobre países a partir de un archivo CSV. El sistema ofrece funcionalidades como búsqueda, filtrado, ordenamiento y generación de estadísticas, todo mediante un menú interactivo. El código fue diseñado con un enfoque didáctico, orientado a estudiantes que cursan su primer semestre en programación.
 
-Ejemplo:
+✅ 2. Objetivos
 
-paises = [
-    {"nombre": "Argentina", "poblacion": 45376763, "superficie": 2780400, "continente": "América"},
-    {"nombre": "Japón", "poblacion": 125800000, "superficie": 377975, "continente": "Asia"}
-] 
+- Aplicar estructuras de control, funciones y manejo de archivos en Python.
+- Utilizar listas y diccionarios como estructuras de datos.
+- Implementar un menú interactivo para facilitar la navegación del usuario.
+- Incorporar validaciones para mejorar la experiencia de uso.
+- Desarrollar un programa modular, legible y funcional.
 
+✅ 3. Descripción del programa
 
-🔹 Diccionarios
+El programa permite al usuario interactuar con una base de datos de países, realizando operaciones como:
+- Buscar países por nombre.
+- Filtrar países por continente.
+- Ordenar países por nombre, población o superficie (ascendente o descendente).
+- Mostrar estadísticas generales.
+- Navegar mediante un menú con opciones numeradas.
+Los datos se cargan desde un archivo CSV llamado paises.csv, que contiene información como nombre del país, continente, población y superficie.
 
-Los diccionarios permiten guardar datos en formato “clave: valor”.
-Cada país del CSV es un diccionario con los datos principales.
+✅ 4. Estructuras utilizadas
 
-Ejemplo:
+- Listas: Se utiliza una lista principal para almacenar todos los países.
+- Diccionarios: Cada país se representa como un diccionario con claves como nombre, continente, poblacion y superficie.
+- Funciones: El código está dividido en funciones para facilitar la modularidad y la reutilización.
 
-pais = {"nombre": "Argentina", "poblacion": 45376763, "superficie": 2780400, "continente": "América"}
+✅ 5. Funciones desarrolladas
 
-🔹 Funciones
+5.1 cargar_datos_desde_csv(nombre_del_archivo)
+Lee el archivo CSV y convierte cada fila en un diccionario. Los valores numéricos se transforman a enteros para facilitar cálculos posteriores. Incluye manejo de errores por si el archivo no se encuentra.
 
-Las funciones permiten organizar el código en bloques con tareas específicas.
-Por ejemplo, una función para leer el archivo, otra para buscar o para mostrar estadísticas.
+5.2 buscar_pais_por_nombre(lista_de_paises, nombre_a_buscar)
+Recorre la lista de países y devuelve aquellos cuyo nombre contiene el texto ingresado por el usuario, sin importar mayúsculas o minúsculas. Si no se encuentra ningún país, se muestra un mensaje de advertencia.
 
-Ejemplo:
+5.3 filtrar_por_continente(lista_de_paises, continente)
+Filtra los países que pertenecen al continente especificado. Si no hay coincidencias, se informa al usuario.
 
-def buscar_pais(paises, nombre):
-    return [p for p in paises if nombre.lower() in p["nombre"].lower()]
+5.4 ordenar_paises(lista_de_paises, campo, descendente=False)
+Ordena la lista de países según el campo indicado (nombre, poblacion, superficie). El parámetro descendente permite elegir el orden. En el caso de superficie, el usuario puede elegir el tipo de orden.
 
-🔹 Condicionales y Bucles
+5.5 mostrar_estadisticas(lista_de_paises)
+Calcula y muestra:
+- País con mayor y menor población.
+- Promedio de población y superficie.
+- Cantidad de países por continente.
 
-Se usaron condicionales (if, elif, else) para tomar decisiones según la opción del usuario,
-y bucles (for, while) para recorrer la lista de países y mostrar resultados.
+5.6 mostrar_paises(lista_de_paises)
+Imprime los datos de cada país en formato legible para el usuario.
 
-Ejemplo:
+5.7 menu_principal()
+Presenta un menú interactivo que permite al usuario elegir qué acción realizar. Incluye validaciones para entradas incorrectas y mensajes explicativos.
 
-for pais in paises:
-    print(pais["nombre"])
+✅ 6. Validaciones implementadas
+- Verificación de opciones inválidas en el menú principal.
+- Mensajes claros cuando no se encuentra un país o continente.
+- Control de errores al abrir el archivo CSV.
+- Elección de orden ascendente o descendente en el caso de superficie.
 
-🔹 Ordenamientos
+✅ 7. Interacción con el usuario
+El programa utiliza print() e input() para interactuar con el usuario. Se presentan opciones numeradas y se espera una respuesta. Si la entrada es incorrecta, se muestra un mensaje y se vuelve al menú. Esto mejora la experiencia de uso y evita errores inesperados.
 
-Se utilizó la función sorted() para ordenar los países por nombre, población o superficie.
-También se da la opción de ordenar en forma ascendente o descendente.
-
-Ejemplo:
-
-ordenados = sorted(paises, key=lambda x: x["poblacion"], reverse=True)
-
-🔹 Estadísticas básicas
-
-El sistema calcula:
-
-País con mayor población
-
-País con menor población
-
-Promedio de población
-
-Promedio de superficie
-
-Cantidad de países por continente
-
-Estas funciones ayudan a resumir y analizar la información.
-
-🔹 Archivos CSV
-
-Los archivos CSV se usan para almacenar datos de forma simple, separados por comas.
-El programa lee este archivo usando la librería estándar csv.
-
-Ejemplo:
-
-import csv
-
-with open("paises.csv", encoding="utf-8") as archivo:
-    lector = csv.DictReader(archivo)
-    for fila in lector:
-        print(fila)
+✅ 8. Conclusión
+Este proyecto permitió consolidar los conocimientos fundamentales de programación estructurada en Python. Se trabajó con funciones, estructuras de datos, manejo de archivos y control de flujo. Además, se reforzó la importancia de la validación de entradas y la interacción con el usuario. El código fue escrito con un estilo claro y comentado, adecuado para estudiantes en formación. El resultado es un programa funcional, educativo y fácil de mantener.
 
 
-
-
-🔹 Conclusiones
-
-Con este trabajo integrador pude aplicar todo lo aprendido en Programación 1.
-Aprendí a manejar estructuras de datos como listas y diccionarios, a dividir el programa en funciones,
-y a trabajar con archivos CSV para leer información externa.
-
-También entendí la importancia de validar los datos y de comentar el código para hacerlo más claro.
-Este proyecto me ayudó a reforzar la lógica de programación y a organizar mejor mis ideas antes de escribir código.
-
-🔹 Fuentes consultadas
+✅ Fuentes consultadas
 
 Python Software Foundation. Documentación oficial de Python.
 https://docs.python.org/3/library/
